@@ -16,7 +16,7 @@ uptime_ms 48211
 rx_dropped 0
 ```
 
-**Contents:** [Features](#-features) · [Architecture](#%EF%B8%8F-architecture) · [Key design decisions](#-key-design-decisions) · [Commands](#-commands) · [Build and run](#-build-and-run) · [Testing](#-testing) · [Status](#-status)
+**Contents:** [Features](#-features) · [Architecture](#%EF%B8%8F-architecture) · [Key design decisions](#-key-design-decisions) · [Commands](#%EF%B8%8F-commands) · [Build and run](#-build-and-run) · [Testing](#-testing) · [Status](#-status)
 
 ## ✨ Features
 
@@ -41,7 +41,7 @@ flowchart TB
         RB["ring_buffer.c<br/>byte queue"]
     end
     subgraph PORT["Hardware port: port/atmega328p/main.c"]
-        ISR["Interrupt handlers"]
+        ISR["uart_putc() and<br/>interrupt handlers"]
         INIT["USART, Timer0, ADC, GPIO setup"]
     end
     HW["ATmega328P registers"]
@@ -57,7 +57,7 @@ flowchart TB
 ### Data flow
 
 ```mermaid
-flowchart LR
+flowchart TB
     PC["PC terminal<br/>115200 8N1"]
     RXI["USART_RX<br/>interrupt"]
     RXB[("RX ring buffer<br/>64 bytes")]
